@@ -1,35 +1,38 @@
 #!/usr/bin/env python3
 """Funniest one-line excuse for being late.
 
-Writes exactly one line to /output/entry.txt.
+Writes the excuse to /output/entry.txt as a single line.
 """
 
-import hashlib
 import os
+import sys
 
-ENTRY = "My alarm went off, my cat sat on it, and I woke up stuck in a traffic jam of one."
+EXCUSE = (
+    "I taught my grandma to video-call at 8:00, and by 8:20 she had "
+    "added eleven relatives and a priest to ask where I was."
+)
+
+
+def check(line):
+    if not line or line != line.strip():
+        raise ValueError("excuse must not be blank or padded")
+    if len(line) > 200:
+        raise ValueError("excuse is longer than 200 characters")
+    if "\n" in line or "\r" in line:
+        raise ValueError("excuse must be one line")
+    return line
 
 
 def main():
-    out_dir = "/output"
-    if not os.path.isdir(out_dir):
-        os.makedirs(out_dir, exist_ok=True)
-        os.chmod(out_dir, 0o755)
-
-    line = ENTRY.strip()
-    if not (1 <= len(line) <= 200):
-        raise ValueError("entry must be 1-200 characters")
-    if "\n" in line or "\r" in line:
-        raise ValueError("entry must be a single line")
-
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(line + "\n")
-    os.chmod(path, 0o644)
-
-    print(f"entry ({len(line)} chars): {line}")
+    line = check(EXCUSE)
+    os.makedirs("/output", exist_ok=True)
+    target = os.path.join("/output", "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(line + "\n")
+    os.chmod(target, 0o644)
+    print(f"wrote {len(line)} characters to {target}")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
