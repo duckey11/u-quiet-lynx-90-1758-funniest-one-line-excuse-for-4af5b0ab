@@ -9,7 +9,7 @@ import sys
 
 EXCUSE = (
     "I taught my grandma to video-call at 8:00, and by 8:20 she had "
-    "added eleven relatives and a priest to ask where I was."
+    "added eleven relatives and a priest to ask why I was late."
 )
 
 
